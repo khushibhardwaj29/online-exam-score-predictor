@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Exam Score Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Online Exam Score Predictor</h1>
+        <p>Enter student details to predict final exam score</p>
+
+        <form action="/predict" method="post">
+            <label>Study Hours</label>
+            <input type="number" step="any" name="study_hours" required>
+
+            <label>Attendance (%)</label>
+            <input type="number" step="any" name="attendance" required>
+
+            <label>Assignment Marks</label>
+            <input type="number" step="any" name="assignment" required>
+
+            <label>Mock Test Score</label>
+            <input type="number" step="any" name="mock_test" required>
+
+            <label>Previous Marks</label>
+            <input type="number" step="any" name="previous_marks" required>
+
+            <label>Participation</label>
+            <input type="number" step="any" name="participation" required>
+
+            <button type="submit">Predict Score</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">
+                <h2>{{ prediction_text }}</h2>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
